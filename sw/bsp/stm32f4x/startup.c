@@ -10,9 +10,12 @@ void DefaultHandler(void);
 void SVC_Handler(void) __attribute__ ((weak, alias("DefaultHandler")));
 void PendSV_Handler(void) __attribute__((weak, alias("DefaultHandler")));
 void SysTick_Handler(void) __attribute__((weak, alias("DefaultHandler")));
-void USART2_IRQHandler(void) __attribute__((weak, alias("DefaultHandler"))); 
+void USART2_IRQHandler(void) __attribute__((weak, alias("DefaultHandler")));
 
 typedef void (*isr_t)(void);
+
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Woverride-init"
 
 __attribute__((section(".isr_vector")))
 
@@ -27,6 +30,7 @@ const isr_t vector_table[]={
     [15] = SysTick_Handler,
     [54] = USART2_IRQHandler
 };
+#pragma GCC diagnostic pop
 
 void DefaultHandler(void){
     __asm__ volatile("bkpt #0");
