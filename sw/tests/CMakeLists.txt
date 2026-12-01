@@ -26,6 +26,7 @@ target_link_libraries(test_mpu
         uart
         scheduler
         bsp
+        handlers
 )
 
 
@@ -39,6 +40,7 @@ target_link_libraries(test_scheduler
         uart
         scheduler
         bsp
+        handlers
 )
 
 
@@ -52,6 +54,7 @@ target_link_libraries(test_uart
         uart
         scheduler
         bsp
+        handlers
 )
 
 foreach(t test_allocator test_mpu test_scheduler test_uart)

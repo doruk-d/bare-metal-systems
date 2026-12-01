@@ -36,6 +36,7 @@ target_link_libraries(app PRIVATE
         allocator
         scheduler
         uart
+        handlers
 )
 
 add_flash(app)
