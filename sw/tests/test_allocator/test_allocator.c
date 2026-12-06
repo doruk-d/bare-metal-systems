@@ -59,6 +59,7 @@ void test_oom_and_wipe(void){
     while ((ptr1 = my_malloc(8192)) != NULL){
         if (count_oom == 0)
             oom_first = ptr1;
+        count_oom++;
     }
     
     stack_size_check();
@@ -71,6 +72,7 @@ void test_oom_and_wipe(void){
     while ((ptr2 = my_malloc(8192)) != NULL){
         if (count_wipe == 0)
             wipe_first = ptr2;
+        count_wipe++;
     }
 
     stack_size_check();
