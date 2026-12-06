@@ -1,5 +1,8 @@
 # Bare-Metal Systems
 
+[![CodeQL](https://github.com/doruk-d/bare-metal-systems/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/doruk-d/bare-metal-systems/actions/workflows/github-code-scanning/codeql) [![flawfinder](https://github.com/doruk-d/bare-metal-systems/actions/workflows/flawfinder.yml/badge.svg)](https://github.com/doruk-d/bare-metal-systems/actions/workflows/flawfinder.yml) [![Static Analysis](https://github.com/doruk-d/bare-metal-systems/actions/workflows/static_analysis.yml/badge.svg)](https://github.com/doruk-d/bare-metal-systems/actions/workflows/static_analysis.yml)
+
+
 Bare-metal firmware for the STM32F401RE (ARM Cortex-M4), written in C and assembly without HAL or CMSIS. Registers, startup code and the linker script are all defined in this repository.
 
 ## Components
