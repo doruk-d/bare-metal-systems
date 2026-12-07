@@ -98,7 +98,10 @@ void scheduler_init(void) {
 
     GPIOA->BSRR = FIELD_VAL(GPIO_BSRR(PIN), 1);
 
-    SCB->ICSR |= FIELD_VAL(SCB_ICSR_PENDSVSET, 1);
+    SCB->ICSR = FIELD_VAL(SCB_ICSR_PENDSVSET, 1);
+
+    while (1)
+        ;
 }
 
 void scheduler_run(void) {
@@ -106,7 +109,7 @@ void scheduler_run(void) {
 
     GPIOA->BSRR = FIELD_VAL(GPIO_BSRR(PIN), 1);
 
-    SCB->ICSR |= FIELD_VAL(SCB_ICSR_PENDSVSET, 1);
+    SCB->ICSR = FIELD_VAL(SCB_ICSR_PENDSVSET, 1);
 }
 
 static void task_remove(void) {
@@ -142,12 +145,12 @@ static void task_remove(void) {
 
     // make sure every read/write operation is complete before pending PENDSV
     __asm__ volatile("dsb");
-    
+
     // trigger a task switch
-    SCB->ICSR |= FIELD_VAL(SCB_ICSR_PENDSVSET, 1);
+    SCB->ICSR = FIELD_VAL(SCB_ICSR_PENDSVSET, 1);
 
     __asm__ volatile("cpsie i");
 
-    while(1);
-
+    while (1)
+        ;
 }
