@@ -19,17 +19,15 @@ typedef void (*isr_t)(void);
 
 __attribute__((section(".isr_vector")))
 
-const isr_t vector_table[]={
-    (isr_t)&_estack,
-    ResetHandler,
-    [2 ... 97] = DefaultHandler, 
-    [3] = HardFaultHandler,
-    [4] = MemManageHandler,
-    [11] = SVC_Handler,
-    [14] = PendSV_Handler,
-    [15] = SysTick_Handler,
-    [54] = USART2_IRQHandler
-};
+const isr_t vector_table[] = {(isr_t)&_estack,
+                              ResetHandler,
+                              [2 ... 100] = DefaultHandler,
+                              [3] = HardFaultHandler,
+                              [4] = MemManageHandler,
+                              [11] = SVC_Handler,
+                              [14] = PendSV_Handler,
+                              [15] = SysTick_Handler,
+                              [54] = USART2_IRQHandler};
 #pragma GCC diagnostic pop
 
 void DefaultHandler(void){
