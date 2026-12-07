@@ -7,14 +7,14 @@
 
 void delay(volatile int count);
 
-int main(){
+int main() {
     RCC_APB2ENR |= (1 << 2);
 
     GPIOA_CRL &= ~(0xF << (LED * 4));
     GPIOA_CRL |= (1 << (LED * 4));
 
     uint8_t status = 0;
-    while (1){
+    while (1) {
         if (status)
             GPIOA_BSRR = (1 << LED);
         else
@@ -26,8 +26,7 @@ int main(){
     }
 }
 
-void delay(volatile int count){
+void delay(volatile int count) {
     while (count > 0)
         count--;
 }
-

@@ -4,10 +4,10 @@
 
 #ifndef __ASSEMBLER__
 
-#include <stdint.h>
 #include "bit_ops.h"
+#include <stdint.h>
 
-typedef struct{
+typedef struct {
     volatile uint32_t MODER;
     uint32_t _reserved0;
     volatile uint32_t OSPEEDR;
@@ -15,7 +15,7 @@ typedef struct{
     volatile uint32_t BSRR;
     uint32_t _reserved1;
     volatile uint32_t AFR[2];
-}gpio_regs_t;
+} gpio_regs_t;
 
 #define GPIOA_BASE 0x40020000UL
 #define GPIOA ((volatile gpio_regs_t *)GPIOA_BASE)
