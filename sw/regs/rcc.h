@@ -7,7 +7,9 @@ typedef struct {
     volatile uint32_t CR;
     volatile uint32_t PLLCFGR;
     volatile uint32_t CFGR;
+    uint32_t _reserved[9];
     volatile uint32_t AHB1ENR;
+    uint32_t _reserved1[3];
     volatile uint32_t APB1ENR;
 } rcc_regs_t;
 
