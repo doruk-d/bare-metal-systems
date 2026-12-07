@@ -1,4 +1,3 @@
-#include "stm32f401xe.h"
 #include "mpu_config.h"
 #include "system_clock.h"
 #include <stdint.h>
@@ -36,7 +35,9 @@ void ResetHandler(){
     uint32_t *e_bss = &_ebss;
     volatile uint32_t *s_stack = &_sstack;
 
-    uint32_t current_sp = __get_MSP(); 
+    uint32_t current_sp;
+
+    __asm__ volatile("mrs %0, msp" : "=r"(current_sp)::);
 
     while (s_data < e_data)
         *s_data++ = *f_data++;
