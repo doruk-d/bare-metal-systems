@@ -1,11 +1,9 @@
 **/build
 library/
 wip/
-notes.txt
 *.pdf
 *.swp
 *.png
-read_for_uart.md
 resources.txt
 stm32/
 lab_notes.md

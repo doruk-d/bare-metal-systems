@@ -1,53 +1,53 @@
 name: Static Analysis
 
 on:
-  push:
-    branches: [ "main" ]
-  pull_request:
-    branches: [ "main" ]
+    push:
+        branches: ["main"]
+    pull_request:
+        branches: ["main"]
 
 permissions:
-  contents: read
+    contents: read
 
 jobs:
-  analyze:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+    analyze:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v4
 
-      - name: Install tools
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y gcc-arm-none-eabi libnewlib-arm-none-eabi cppcheck
+            - name: Install tools
+              run: |
+                  sudo apt-get update
+                  sudo apt-get install -y gcc-arm-none-eabi libnewlib-arm-none-eabi cppcheck
 
-      - name: Configure
-        env:
-          CFLAGS: -fanalyzer
-        run: |
-          cmake -S sw -B sw/build \
-            -DCMAKE_TOOLCHAIN_FILE=${{ github.workspace }}/sw/cmake/arm-none-eabi.cmake \
-            -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+            - name: Configure
+              env:
+                  CFLAGS: -fanalyzer
+              run: |
+                  cmake -S firmware -B firmware/build \
+                    -DCMAKE_TOOLCHAIN_FILE=${{ github.workspace }}/firmware/cmake/arm-none-eabi.cmake \
+                    -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 
-      - name: Build and analyze
-        run: cmake --build sw/build
+            - name: Build and analyze
+              run: cmake --build firmware/build
 
-      - name: Run cppcheck
-        run: |
-          cppcheck --project=sw/build/compile_commands.json \
-            --enable=warning,style,performance,portability \
-            --inline-suppr \
-            --suppress=missingIncludeSystem \
-            --suppress=unusedStructMember \
-            --error-exitcode=1
+            - name: Run cppcheck
+              run: |
+                  cppcheck --project=firmware/build/compile_commands.json \
+                    --enable=warning,style,performance,portability \
+                    --inline-suppr \
+                    --suppress=missingIncludeSystem \
+                    --suppress=unusedStructMember \
+                    --error-exitcode=1
 
-  commitlint:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pull-requests: read
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: wagoid/commitlint-github-action@v6
+    commitlint:
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+            pull-requests: read
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  fetch-depth: 0
+            - uses: wagoid/commitlint-github-action@v6
