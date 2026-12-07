@@ -34,7 +34,7 @@ system_status_t task_create(void *arg, void (*task_func)(void *)) {
         return ERROR;
 
     // if limit of maximum tasks reached it should just skip
-    if (count_of_tasks == MAX_TASKS)
+    if (count_of_tasks >= MAX_TASKS)
         return ERROR;
 
     task_t *task = &task_array[count_of_tasks++];
