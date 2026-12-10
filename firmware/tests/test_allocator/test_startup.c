@@ -35,13 +35,13 @@ void ResetHandler() {
 
     __asm__ volatile("mrs %0, msp" : "=r"(current_sp)::);
 
-    while (s_data < e_data)
+    while ((uintptr_t)s_data < (uintptr_t)e_data)
         *s_data++ = *f_data++;
 
-    while (s_bss < e_bss)
+    while ((uintptr_t)s_bss < (uintptr_t)e_bss)
         *s_bss++ = 0;
 
-    while (s_stack < (uint32_t *)current_sp)
+    while ((uintptr_t)s_stack < (uintptr_t)current_sp)
         *s_stack++ = 0xDEADBEEF;
 
     mpu_init();

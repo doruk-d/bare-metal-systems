@@ -39,10 +39,10 @@ void ResetHandler(void) {
     uint32_t *s_bss = &_sbss;
     const uint32_t *e_bss = &_ebss_mpu;
 
-    while (dest_sdata < dest_edata)
+    while ((uintptr_t)dest_sdata < (uintptr_t)dest_edata)
         *dest_sdata++ = *src_fdata++;
 
-    while (s_bss < e_bss)
+    while ((uintptr_t)s_bss < (uintptr_t)e_bss)
         *s_bss++ = 0;
 
     // call mpu_init as early as possible; in this case right after memory and

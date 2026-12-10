@@ -32,7 +32,7 @@ static void *_sbrk_(size_t size) {
     char *prev_break = (char *)current_break;
     char *next_break = (char *)prev_break + size;
 
-    if (next_break > (char *)&_sstack)
+    if ((uintptr_t)next_break > (uintptr_t)&_sstack)
         return (void *)-1;
 
     current_break = (void *)next_break;
@@ -74,7 +74,7 @@ void *my_malloc(size_t size) {
 
     void *result_p = NULL;
 
-    size_t heap_size = (size_t)((char *)&_sstack - (char *)current_break);
+    size_t heap_size = (size_t)((uintptr_t)&_sstack - (uintptr_t)current_break);
 
     if (heap_size < ALIGNMENT || size > (heap_size - ALIGNMENT))
         goto exit_malloc;
