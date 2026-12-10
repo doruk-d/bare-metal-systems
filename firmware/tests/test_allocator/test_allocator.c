@@ -51,7 +51,7 @@ void stack_size_check() {
 
 void test_oom_and_wipe(void) {
     uint32_t count_oom = 0;
-    void *ptr1 = NULL;
+    const void *ptr1 = NULL;
     const void *oom_first = NULL;
 
     while ((ptr1 = my_malloc(8192)) != NULL) {
@@ -64,7 +64,7 @@ void test_oom_and_wipe(void) {
     wipe_heap();
 
     uint32_t count_wipe = 0;
-    void *ptr2 = NULL;
+    const void *ptr2 = NULL;
     const void *wipe_first = NULL;
 
     while ((ptr2 = my_malloc(8192)) != NULL) {
