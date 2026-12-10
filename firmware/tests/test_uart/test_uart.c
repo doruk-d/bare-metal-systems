@@ -6,8 +6,8 @@ int main(void) {
 
     uart_printf("enter the input: \r\n");
 
-    int c;
     while (1) {
+        int c;
         c = uart_getc();
         uart_putc((char)c);
     }

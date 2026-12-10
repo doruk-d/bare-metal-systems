@@ -24,11 +24,11 @@ const isr_t vector_table[] = {(isr_t)&_estack, ResetHandler,
                               [3] = HardFaultHandler, [54] = USART2_IRQHandler};
 
 void ResetHandler() {
-    uint32_t *f_data = &_sidata;
+    const uint32_t *f_data = &_sidata;
     uint32_t *s_data = &_sdata;
-    uint32_t *e_data = &_edata;
+    const uint32_t *e_data = &_edata;
     uint32_t *s_bss = &_sbss;
-    uint32_t *e_bss = &_ebss;
+    const uint32_t *e_bss = &_ebss;
     volatile uint32_t *s_stack = &_sstack;
 
     uint32_t current_sp;

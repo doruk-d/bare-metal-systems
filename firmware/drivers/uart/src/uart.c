@@ -169,7 +169,7 @@ void uart_printf(const char *fmt, ...) {
                 break;
             }
             case 's': {
-                char *str = va_arg(ap, char *);
+                const char *str = va_arg(ap, char *);
                 uart_print_s(str);
                 break;
             }

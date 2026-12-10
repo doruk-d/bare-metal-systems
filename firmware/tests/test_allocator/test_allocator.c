@@ -31,7 +31,7 @@ int main() {
 }
 
 void stack_size_check() {
-    uint32_t *e_stack = &_estack;
+    const uint32_t *e_stack = &_estack;
 
     uint32_t count = 0;
     while (*(--e_stack) != 0xDEADBEEF)
@@ -52,7 +52,7 @@ void stack_size_check() {
 void test_oom_and_wipe(void) {
     uint32_t count_oom = 0;
     void *ptr1 = NULL;
-    void *oom_first = NULL;
+    const void *oom_first = NULL;
 
     while ((ptr1 = my_malloc(8192)) != NULL) {
         if (count_oom == 0)
@@ -65,7 +65,7 @@ void test_oom_and_wipe(void) {
 
     uint32_t count_wipe = 0;
     void *ptr2 = NULL;
-    void *wipe_first = NULL;
+    const void *wipe_first = NULL;
 
     while ((ptr2 = my_malloc(8192)) != NULL) {
         if (count_wipe == 0)

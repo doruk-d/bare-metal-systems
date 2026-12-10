@@ -29,6 +29,8 @@ task_t *next_task = NULL;
 
 volatile uint32_t sw_start_cyccnt, sw_end_cyccnt;
 
+// arg passed on the task as its r0 argument and must be writable
+// cppcheck-suppress constParameterPointer
 system_status_t task_create(void *arg, void (*task_func)(void *)) {
     if (task_func == NULL)
         return ERROR;

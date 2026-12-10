@@ -33,11 +33,11 @@ const isr_t vector_table[] = {(isr_t)&_estack,
 void DefaultHandler(void) { __asm__ volatile("bkpt #0"); }
 
 void ResetHandler(void) {
-    uint32_t *src_fdata = &_sidata;
+    const uint32_t *src_fdata = &_sidata;
     uint32_t *dest_sdata = &_sdata;
-    uint32_t *dest_edata = &_edata;
+    const uint32_t *dest_edata = &_edata;
     uint32_t *s_bss = &_sbss;
-    uint32_t *e_bss = &_ebss_mpu;
+    const uint32_t *e_bss = &_ebss_mpu;
 
     while (dest_sdata < dest_edata)
         *dest_sdata++ = *src_fdata++;

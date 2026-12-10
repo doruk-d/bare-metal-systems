@@ -254,7 +254,7 @@ void *my_realloc(void *ptr, size_t size) {
         goto exit_realloc;
     }
 
-    block_header_t *current = (block_header_t *)ptr - 1;
+    const block_header_t *current = (block_header_t *)ptr - 1;
 
     size_t size_data = current->size_total - sizeof(block_header_t);
 
@@ -265,7 +265,7 @@ void *my_realloc(void *ptr, size_t size) {
     if (!mem)
         goto exit_realloc;
 
-    unsigned char *src = (unsigned char *)ptr;
+    const unsigned char *src = (unsigned char *)ptr;
     unsigned char *dest = (unsigned char *)mem;
     for (size_t i = 0; i < size_data; i++)
         *dest++ = *src++;
